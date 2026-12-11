@@ -342,7 +342,7 @@
       border-left: 4px solid var(--primary);
       padding: 12px 16px;
       border-radius: 8px;
-      margin-top: 12px;
+      margin-bottom: 14px;
       font-size: 0.9rem;
     }
 
@@ -621,8 +621,22 @@
     <section id="sheets" class="section-card">
       <h2>4. Google Sheets — студенттер үлгерімін автоматты талдау</h2>
       <p class="section-desc">
-        Модуль бағалары (М1, М2) мен емтихан нәтижесі бойынша қорытынды балл мен орташа көрсеткіш автоматты есептеледі.
+        Студент қосылғанда бағалар осында есептеліп, Google Sheets кестесіне автоматты жіберіледі.
       </p>
+
+      <div class="form-grid">
+        <div style="grid-column: 1 / -1;">
+          <label for="sheetsWebhookUrl">Google Apps Script Web App URL (автоматты жіберу үшін)</label>
+          <input
+            id="sheetsWebhookUrl"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+        </div>
+      </div>
+
+      <div id="sheetsSyncStatus" class="notice-box" style="display:none;"></div>
+
       <form id="studentForm" class="form-grid">
         <div>
           <label for="stName">Студент (Аты-жөні)</label>
@@ -645,7 +659,7 @@
           <input id="stExam" type="number" min="0" max="100" step="0.1" placeholder="88" required />
         </div>
         <div style="display:flex; align-items:flex-end;">
-          <button type="submit" class="primary" style="width:100%;">Студентті қосу және талдау</button>
+          <button type="submit" class="primary" style="width:100%;">Студентті қосу және Sheets-ке жіберу</button>
         </div>
       </form>
 
@@ -710,7 +724,7 @@
               </tr>
               <tr>
                 <td><strong>Sheets & График</strong></td>
-                <td>Қорытынды балл есептеу және диаграмма жаңарту</td>
+                <td>Қорытынды балл есептеу, Sheets-ке жіберу және график жаңарту</td>
                 <td><span class="badge badge-ok">Сәтті</span></td>
               </tr>
               <tr>
@@ -735,7 +749,7 @@
       </div>
       <pre>git init
 git add index.html
-git commit -m "Publish complete EduCloud Mini portal"
+git commit -m "Publish complete EduCloud Mini portal with Google Sheets webhook"
 git branch -M main
 git remote add origin https://github.com/beibirdamira64-tech/educloud-mini.git
 git push -u origin main</pre>
@@ -747,10 +761,12 @@ git push -u origin main</pre>
   </footer>
 
   <script>
-    const STORAGE_KEY = "educloud_mini_state_v3";
+    const STORAGE_KEY = "educloud_mini_state_v4";
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzSHciAQNlOrqI1nR8oOTDY7BRb1_qmuZaOGRFUsn-dbTBpciEMfdjYetHjcTDGsaJ9/exec";
 
     const defaultData = {
       tsChannelId: "",
+      sheetsWebhookUrl: DEFAULT_WEBHOOK_URL,
       materials: [
         {
           title: "1-дәріс. Мини-бұлттық орта сәулеті",
@@ -817,6 +833,7 @@ git push -u origin main</pre>
         if (!hasAnyData) return cloneDefault();
         return {
           tsChannelId: parsed.tsChannelId || "",
+          sheetsWebhookUrl: parsed.sheetsWebhookUrl || DEFAULT_WEBHOOK_URL,
           materials: parsed.materials || [],
           docs: parsed.docs || [],
           monitoring: parsed.monitoring || [],
@@ -1054,17 +1071,57 @@ git push -u origin main</pre>
       renderAll();
     });
 
-    document.getElementById("studentForm").addEventListener("submit", (e) => {
+    const webhookInput = document.getElementById("sheetsWebhookUrl");
+    const syncStatusEl = document.getElementById("sheetsSyncStatus");
+
+    if (webhookInput) {
+      webhookInput.value = state.sheetsWebhookUrl || DEFAULT_WEBHOOK_URL;
+      webhookInput.addEventListener("input", (e) => {
+        state.sheetsWebhookUrl = e.target.value.trim();
+        saveState();
+      });
+    }
+
+    function showSyncStatus(text, isError = false) {
+      if (!syncStatusEl) return;
+      syncStatusEl.style.display = "block";
+      syncStatusEl.style.borderLeftColor = isError ? "#b71c1c" : "var(--primary)";
+      syncStatusEl.textContent = text;
+    }
+
+    async function sendStudentToGoogleSheets(studentPayload) {
+      const url = (webhookInput ? webhookInput.value : state.sheetsWebhookUrl || DEFAULT_WEBHOOK_URL).trim();
+      if (!url) {
+        showSyncStatus("Кестеде сақталды. Google Sheets-ке автоматты жіберу үшін жоғарыға Apps Script URL енгізіңіз.");
+        return;
+      }
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(studentPayload)
+        });
+        showSyncStatus(`«${studentPayload.name}» деректері Google Sheets кестесіне автоматты жіберілді.`);
+      } catch (err) {
+        showSyncStatus("Google Sheets-ке жіберу кезінде қате шықты: " + err.message, true);
+      }
+    }
+
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      state.students.push({
+      const student = {
         name: document.getElementById("stName").value.trim(),
         group: document.getElementById("stGroup").value.trim(),
         m1: parseFloat(document.getElementById("stM1").value),
         m2: parseFloat(document.getElementById("stM2").value),
         exam: parseFloat(document.getElementById("stExam").value)
-      });
+      };
+      state.students.push(student);
       e.target.reset();
       renderAll();
+      await sendStudentToGoogleSheets(student);
     });
 
     document.getElementById("loadDemoBtn").addEventListener("click", () => {
@@ -1075,6 +1132,7 @@ git push -u origin main</pre>
     document.getElementById("resetAllBtn").addEventListener("click", () => {
       state = {
         tsChannelId: "",
+        sheetsWebhookUrl: DEFAULT_WEBHOOK_URL,
         materials: [],
         docs: [],
         monitoring: [],
