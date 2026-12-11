@@ -4,447 +4,485 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EduCloud Mini — Бұлттық білім беру ортасы</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg-page: #f4f8fc;
-      --bg-surface: #ffffff;
-      --bg-soft: #eaf2fb;
-      --primary: #1d63ed;
-      --primary-hover: #144ec2;
-      --primary-deep: #0b2545;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #dbeafe;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+      --bg: #f4f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef5fc;
+      --primary: #1565c0;
+      --primary-dark: #0d47a1;
+      --accent: #0288d1;
+      --text: #102a43;
+      --muted: #486581;
+      --border: #d9e2ec;
+      --success: #1b5e20;
+      --success-bg: #e8f5e9;
+      --warn: #8d4004;
+      --warn-bg: #fff8e1;
+      --shadow: 0 6px 20px rgba(16, 42, 67, 0.06);
+      --radius: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.55;
     }
 
-    .topbar {
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary) 60%, var(--accent));
+      color: #fff;
+      padding: 20px 24px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(13, 71, 161, 0.2);
     }
 
-    .topbar-inner {
-      max-width: 1220px;
+    .header-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 14px 24px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary-deep);
     }
 
-    .brand-mark {
-      width: 38px;
-      height: 38px;
+    .brand-badge {
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #3b82f6);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: grid;
       place-items: center;
-      font-size: 0.95rem;
+      font-weight: 700;
+      font-size: 1.1rem;
     }
 
-    .nav-tabs {
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    nav {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .nav-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--bg-soft);
-      color: var(--primary);
-    }
-
-    .nav-btn.active {
-      background: var(--primary);
+    nav a {
       color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease;
     }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 28px 24px 64px;
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #eaf3ff 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
+      border-radius: var(--radius);
+      padding: 28px;
       box-shadow: var(--shadow);
-      margin-bottom: 28px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 28px;
-      align-items: center;
     }
 
-    .hero h1 {
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      font-weight: 800;
-      color: var(--primary-deep);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 0.92rem;
+    .tag {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid #b6d4fe;
+      font-size: 0.82rem;
       font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 900px;
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 9px 15px;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: 0.2s ease;
+      gap: 6px;
+      border: none;
+      transition: transform 0.12s ease, background 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-primary {
+    .btn:hover, button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary, button.primary {
       background: var(--primary);
       color: #fff;
     }
 
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
+    .btn-primary:hover, button.primary:hover {
+      background: var(--primary-dark);
     }
 
-    .btn-secondary:hover { background: var(--bg-soft); }
+    .btn-outline, button.secondary {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid #bad7f5;
+    }
 
-    .btn-danger {
-      background: #fee2e2;
-      color: #991b1b;
+    .btn-outline:hover, button.secondary:hover {
+      background: #dcebfa;
+    }
+
+    button.danger {
+      background: #ffebee;
+      color: #b71c1c;
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
     }
 
     .kpi-card {
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .kpi-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .kpi-val {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 4px;
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
-    .section-panel { display: none; }
-    .section-panel.active { display: block; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--bg-surface);
+    .section-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 22px;
     }
 
-    .card h2 {
-      font-size: 1.25rem;
-      color: var(--primary-deep);
-      margin-bottom: 8px;
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
     }
 
-    .card-sub {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
     }
 
-    .form-row {
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
 
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text-main);
+      font-size: 0.9rem;
+      color: var(--text);
       background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(21, 101, 192, 0.25);
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     th, td {
-      padding: 12px;
       text-align: left;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     th {
-      background: #f8fafc;
-      color: var(--primary-deep);
+      background: var(--surface-alt);
+      color: var(--primary-dark);
       font-weight: 700;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
-    .badge-blue { background: #dbeafe; color: #1d4ed8; }
-    .badge-green { background: #ccfbf1; color: #0f766e; }
-    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
 
-    .chart-box {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .guide-steps {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
       margin-top: 12px;
     }
 
-    .bar-item {
-      display: grid;
-      grid-template-columns: 165px 1fr 72px;
-      gap: 12px;
-      align-items: center;
-      font-size: 0.9rem;
+    .chart-box {
+      position: relative;
+      height: 310px;
+      width: 100%;
     }
 
-    .bar-track {
-      height: 24px;
-      background: #eff6ff;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #1d4ed8);
-      border-radius: 8px;
-      transition: width 0.35s ease;
-    }
-
-    .doc-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-      background: #fafcff;
-    }
-
-    .doc-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      background: var(--primary-deep);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.25s ease;
-      z-index: 50;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
-      .hero, .grid-2 { grid-template-columns: 1fr; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 16px 20px 36px;
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
+  <header>
+    <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark">EC</div>
-        <span>EduCloud Mini</span>
+        <div class="brand-badge">EC</div>
+        <div>
+          <div class="brand-title">EduCloud Mini</div>
+          <div class="brand-sub">Мини-бұлттық білім беру ортасы • Семинар 15</div>
+        </div>
       </div>
-      <nav class="nav-tabs" aria-label="Негізгі бөлімдер">
-        <button class="nav-btn active" data-tab="overview">Шолу</button>
-        <button class="nav-btn" data-tab="drive">Google Drive</button>
-        <button class="nav-btn" data-tab="docs">Google Docs</button>
-        <button class="nav-btn" data-tab="sheets">Google Sheets</button>
-        <button class="nav-btn" data-tab="github">GitHub Pages</button>
+      <nav>
+        <a href="#overview">Шолу</a>
+        <a href="#drive">Drive</a>
+        <a href="#docs">Docs</a>
+        <a href="#monitoring">Мониторинг</a>
+        <a href="#sheets">Sheets & Аналитика</a>
+        <a href="#guide">Нұсқаулық</a>
+        <a href="#publish">GitHub Pages</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="badge badge-blue">Семинар 15 • Бұлттық білім ортасы</span>
-        <h1 style="margin-top: 10px;">EduCloud Mini — шағын бұлттық оқу платформасы</h1>
-        <p>
-          Google Drive папкасы, Google Docs есебі, Google Sheets үлгерім кестесі және GitHub Pages жариялау модулі біртұтас ақ-көк интерфейсте біріктірілді.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1o7FH8RRoedggIQK4UIdCGDpyMtKtYg_u?usp=sharing" target="_blank" rel="noopener noreferrer">Drive папкасын ашу</a>
-          <a class="btn btn-secondary" href="https://docs.google.com/document/d/1D1J61FSsYjLjn0rXqDwT4jFDEC6s3Tm4O1tR8LcT4aE/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Docs есебін ашу</a>
-          <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1SHSO88TDfJQo0hX2Qiv6nWf7UJaTZgaPr4_UXunATO0/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Sheets кестесін ашу</a>
-          <a class="btn btn-secondary" href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener noreferrer">GitHub Pages сайты</a>
-        </div>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Оқу материалдары</div>
-          <div class="kpi-val" id="kpiFiles">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Бірлескен құжаттар</div>
-          <div class="kpi-val" id="kpiDocs">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Студенттер саны</div>
-          <div class="kpi-val" id="kpiStudents">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Орташа балл</div>
-          <div class="kpi-val" id="kpiAvg">0.0</div>
-        </div>
+  <main>
+    <!-- Шолу -->
+    <section id="overview" class="hero">
+      <span class="tag">Семинар 15 • Қорытынды жоба • Тегін бұлттық экожүйе</span>
+      <h1>EduCloud Mini — шағын бұлттық оқу платформасы</h1>
+      <p class="lead">
+        Оқу материалдарын сақтау (Google Drive / Nextcloud), құжаттармен бірлесе жұмыс істеу (Google Docs),
+        белсенділік пен зертханалық көрсеткіштерді бақылау (ThingSpeak / Google Sheets), үлгерімді талдау
+        және порталды жариялау (GitHub Pages) модульдерін біріктіретін оқу ортасы.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://drive.google.com/" target="_blank" rel="noopener">Drive папкасын ашу</a>
+        <a class="btn btn-outline" href="https://docs.google.com/" target="_blank" rel="noopener">Docs есебін ашу</a>
+        <a class="btn btn-outline" href="https://sheets.google.com/" target="_blank" rel="noopener">Sheets кестесін ашу</a>
+        <a class="btn btn-outline" href="https://thingspeak.mathworks.com/" target="_blank" rel="noopener">ThingSpeak ашу</a>
+        <a class="btn btn-outline" href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener">GitHub Pages сайты</a>
       </div>
     </section>
 
-    <section id="tab-overview" class="section-panel active">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Динамикалық үлгерім диаграммасы</h2>
-          <p class="card-sub">Балл қосылған немесе өзгерген сайын автоматты жаңарады.</p>
-          <div class="chart-box" id="overviewChart"></div>
+    <!-- KPI -->
+    <section class="kpi-grid" aria-label="Негізгі көрсеткіштер">
+      <div class="kpi-card">
+        <div class="kpi-label">Оқу материалдары</div>
+        <div class="kpi-value" id="kpiMaterials">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Бірлескен құжаттар</div>
+        <div class="kpi-value" id="kpiDocs">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Студенттер саны</div>
+        <div class="kpi-value" id="kpiStudents">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Орташа балл</div>
+        <div class="kpi-value" id="kpiAvg">0.0</div>
+      </div>
+    </section>
+
+    <!-- Диаграмма және бекітілген сілтемелер -->
+    <section class="grid-2">
+      <div class="section-card">
+        <h2>Динамикалық үлгерім диаграммасы</h2>
+        <p class="section-desc">Студент қосылған, бағасы өзгерген немесе демо деректер жүктелген сайын автоматты жаңарады.</p>
+        <div class="chart-box">
+          <canvas id="progressChart"></canvas>
         </div>
-        <div class="card">
-          <h2>Бекітілген бұлттық сілтемелер</h2>
-          <p class="card-sub">Сіздің Google Workspace және GitHub Pages ресурстарыңыз.</p>
+      </div>
+
+      <div class="section-card">
+        <h2>Бекітілген бұлттық сілтемелер және модульдер</h2>
+        <p class="section-desc">Жобаның негізгі сервистері мен қажетті болған жағдайда нақты сілтемелерді жаңарту нүктелері.</p>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Модуль</th>
-                <th>Ресурс</th>
-                <th>Сілтеме</th>
+                <th>Ресурс / Қызмет</th>
+                <th>Әрекет</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Google Drive</strong></td>
-                <td>EduCloud Mini папкасы</td>
-                <td><a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1o7FH8RRoedggIQK4UIdCGDpyMtKtYg_u?usp=sharing" target="_blank" rel="noopener noreferrer">Ашу</a></td>
+                <td><strong>Сақтау</strong></td>
+                <td>Google Drive / Nextcloud (Docker)</td>
+                <td><a href="https://drive.google.com/" target="_blank" rel="noopener">Ашу</a></td>
               </tr>
               <tr>
-                <td><strong>Google Docs</strong></td>
-                <td>Семинар 15 есебі</td>
-                <td><a class="btn btn-secondary" href="https://docs.google.com/document/d/1D1J61FSsYjLjn0rXqDwT4jFDEC6s3Tm4O1tR8LcT4aE/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Ашу</a></td>
+                <td><strong>Бірлескен жұмыс</strong></td>
+                <td>Google Docs / Microsoft 365</td>
+                <td><a href="https://docs.google.com/" target="_blank" rel="noopener">Ашу</a></td>
               </tr>
               <tr>
-                <td><strong>Google Sheets</strong></td>
-                <td>Үлгерім кестесі</td>
-                <td><a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1SHSO88TDfJQo0hX2Qiv6nWf7UJaTZgaPr4_UXunATO0/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Ашу</a></td>
+                <td><strong>Мониторинг</strong></td>
+                <td>ThingSpeak арнасы / Лог</td>
+                <td><a href="#monitoring">Өту</a></td>
               </tr>
               <tr>
-                <td><strong>GitHub Pages</strong></td>
-                <td>Жарияланған веб-сайт</td>
-                <td><a class="btn btn-secondary" href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener noreferrer">Ашу</a></td>
+                <td><strong>Аналитика</strong></td>
+                <td>Google Sheets үлгерім кестесі</td>
+                <td><a href="https://sheets.google.com/" target="_blank" rel="noopener">Ашу</a></td>
+              </tr>
+              <tr>
+                <td><strong>Жариялау</strong></td>
+                <td>GitHub Pages порталы</td>
+                <td><a href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener">Ашу</a></td>
               </tr>
             </tbody>
           </table>
@@ -452,76 +490,177 @@
       </div>
     </section>
 
-    <section id="tab-drive" class="section-panel">
-      <div class="card">
-        <h2>Google Drive — оқу материалдарын басқару</h2>
-        <p class="card-sub">Негізгі папка: <a href="https://drive.google.com/drive/folders/1o7FH8RRoedggIQK4UIdCGDpyMtKtYg_u?usp=sharing" target="_blank" rel="noopener noreferrer">EduCloud Mini (Google Drive)</a></p>
-        <form id="driveForm">
-          <div class="form-row">
-            <input type="text" id="driveTitle" placeholder="Материал атауы" required />
-            <select id="driveCategory">
-              <option value="Дәріс">Дәріс</option>
-              <option value="Зертханалық">Зертханалық</option>
-              <option value="Әдістеме">Әдістеме</option>
-            </select>
-            <select id="drivePerm">
-              <option value="Көруші (Viewer)">Көруші (Viewer)</option>
-              <option value="Пікір қалдырушы (Commenter)">Пікір қалдырушы (Commenter)</option>
-              <option value="Редактор (Editor)">Редактор (Editor)</option>
-            </select>
-            <input type="url" id="driveUrl" placeholder="https://drive.google.com/..." required />
-          </div>
-          <button type="submit" class="btn btn-primary">Материалды қосу</button>
-        </form>
+    <!-- 1. Google Drive -->
+    <section id="drive" class="section-card">
+      <h2>1. Google Drive / Бұлттық қойма — оқу материалдарын басқару</h2>
+      <p class="section-desc">
+        Дәрістер, зертханалық жұмыстар және әдістемелік нұсқаулықтар тізімі. Қажет болса Nextcloud (Docker Desktop) қалтасының сілтемесін қоса аласыз.
+      </p>
+      <form id="materialForm" class="form-grid">
+        <div>
+          <label for="matTitle">Материал атауы</label>
+          <input id="matTitle" type="text" placeholder="Мысалы: 1-дәріс. Бұлттық технологиялар" required />
+        </div>
+        <div>
+          <label for="matCategory">Санат</label>
+          <select id="matCategory">
+            <option value="Дәріс">Дәріс</option>
+            <option value="Зертханалық">Зертханалық</option>
+            <option value="Әдістеме">Әдістеме</option>
+          </select>
+        </div>
+        <div>
+          <label for="matPerm">Рұқсат</label>
+          <select id="matPerm">
+            <option value="Көруші (Viewer)">Көруші (Viewer)</option>
+            <option value="Пікір қалдырушы (Commenter)">Пікір қалдырушы (Commenter)</option>
+            <option value="Редактор (Editor)">Редактор (Editor)</option>
+          </select>
+        </div>
+        <div>
+          <label for="matUrl">Сілтеме (міндетті емес)</label>
+          <input id="matUrl" type="url" placeholder="https://drive.google.com/..." />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="submit" class="primary" style="width:100%;">Материалды қосу</button>
+        </div>
+      </form>
 
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Атауы</th>
               <th>Санат</th>
               <th>Рұқсат</th>
-              <th>Әрекет</th>
+              <th>Сілтеме</th>
+              <th>Өшіру</th>
             </tr>
           </thead>
-          <tbody id="driveTableBody"></tbody>
+          <tbody id="materialsBody"></tbody>
         </table>
       </div>
     </section>
 
-    <section id="tab-docs" class="section-panel">
-      <div class="card">
-        <h2>Google Docs — бірлескен құжаттар</h2>
-        <p class="card-sub">Негізгі есеп: <a href="https://docs.google.com/document/d/1D1J61FSsYjLjn0rXqDwT4jFDEC6s3Tm4O1tR8LcT4aE/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Семинар 15 есебі (Google Docs)</a></p>
-        <form id="docForm">
-          <div class="form-row">
-            <input type="text" id="docTitle" placeholder="Құжат тақырыбы" required />
-            <input type="text" id="docAuthor" placeholder="Автор / Топ" required />
-            <input type="url" id="docUrl" placeholder="https://docs.google.com/document/..." required />
-          </div>
-          <div style="margin-bottom: 12px;">
-            <textarea id="docNote" rows="3" placeholder="Құжат бойынша жазба..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Құжатты сақтау</button>
-        </form>
-        <div id="docsList" style="margin-top: 20px;"></div>
+    <!-- 2. Google Docs -->
+    <section id="docs" class="section-card">
+      <h2>2. Google Docs — бірлескен құжаттар мен есеп жазбалары</h2>
+      <p class="section-desc">
+        Топтық тапсырмалар мен зертханалық есептердің қысқаша жазбасын осында сақтап, толық нұсқасын Google Docs-та жүргізуге болады.
+      </p>
+      <div class="form-grid">
+        <div>
+          <label for="docTitle">Құжат атауы</label>
+          <input id="docTitle" type="text" placeholder="Мысалы: Зертханалық есеп №1 — Топтық жазба" />
+        </div>
+        <div>
+          <label for="docAuthor">Автор / Топ</label>
+          <input id="docAuthor" type="text" placeholder="Мысалы: Аружан М., ИНФ-21" />
+        </div>
+      </div>
+      <div>
+        <label for="docContent">Құжат мәтіні / Қысқаша мазмұны</label>
+        <textarea id="docContent" placeholder="Бірлескен жұмыс бойынша негізгі тезистер, пікірлер немесе тапсырма бөліктері..."></textarea>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" id="saveDocBtn" class="primary">Құжатты сақтау</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Құжат атауы</th>
+              <th>Автор / Топ</th>
+              <th>Мазмұны</th>
+              <th>Өшіру</th>
+            </tr>
+          </thead>
+          <tbody id="docsBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <section id="tab-sheets" class="section-panel">
-      <div class="card">
-        <h2>Google Sheets — студенттер үлгерімін автоматты талдау</h2>
-        <p class="card-sub">Негізгі кесте: <a href="https://docs.google.com/spreadsheets/d/1SHSO88TDfJQo0hX2Qiv6nWf7UJaTZgaPr4_UXunATO0/edit?usp=drivesdk&ouid=118081234914865224660" target="_blank" rel="noopener noreferrer">Үлгерім кестесі (Google Sheets)</a></p>
-        <form id="studentForm">
-          <div class="form-row">
-            <input type="text" id="stName" placeholder="Студенттің аты-жөні" required />
-            <input type="text" id="stGroup" placeholder="Тобы" required />
-            <input type="number" id="stM1" min="0" max="30" placeholder="Модуль 1 (0–30)" required />
-            <input type="number" id="stM2" min="0" max="30" placeholder="Модуль 2 (0–30)" required />
-            <input type="number" id="stExam" min="0" max="40" placeholder="Емтихан (0–40)" required />
-          </div>
-          <button type="submit" class="btn btn-primary">Студентті қосу және талдау</button>
-        </form>
+    <!-- 3. Мониторинг (ThingSpeak / Белсенділік) -->
+    <section id="monitoring" class="section-card">
+      <h2>3. Мониторинг модулі (ThingSpeak / Белсенділік және зертханалық өлшемдер)</h2>
+      <p class="section-desc">
+        Студенттердің белсенділік индексін немесе зертханалық/сенсорлық өлшемдерді тіркеу журналы. Қаласаңыз, ThingSpeak Channel ID арқылы сыртқы арнаға да сілтеме жасай аласыз.
+      </p>
+      <div class="form-grid">
+        <div>
+          <label for="tsChannelId">ThingSpeak Channel ID (қосымша)</label>
+          <input id="tsChannelId" type="text" placeholder="Мысалы: 2849102" />
+        </div>
+        <div>
+          <label for="monSource">Нысан / Студент / Датчик</label>
+          <input id="monSource" type="text" placeholder="Мысалы: Студент #1 / Модуль-A" />
+        </div>
+        <div>
+          <label for="monMetric">Көрсеткіш атауы</label>
+          <input id="monMetric" type="text" placeholder="Белсенділік индексі (%)" />
+        </div>
+        <div>
+          <label for="monValue">Мәні</label>
+          <input id="monValue" type="number" step="0.1" placeholder="88" />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="button" id="addMonBtn" class="primary" style="width:100%;">Өлшемді тіркеу</button>
+        </div>
+      </div>
 
+      <div id="tsLinkInfo" class="notice-box" style="display:none;"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Уақыты</th>
+              <th>Нысан / Студент</th>
+              <th>Көрсеткіш</th>
+              <th>Мәні</th>
+              <th>Күйі</th>
+              <th>Өшіру</th>
+            </tr>
+          </thead>
+          <tbody id="monitoringBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Google Sheets талдау -->
+    <section id="sheets" class="section-card">
+      <h2>4. Google Sheets — студенттер үлгерімін автоматты талдау</h2>
+      <p class="section-desc">
+        Модуль бағалары (М1, М2) мен емтихан нәтижесі бойынша қорытынды балл мен күй автоматты есептеледі. Google Sheets-тегі «Исследовать / Explore» құралымен салыстыруға ыңғайлы.
+      </p>
+      <form id="studentForm" class="form-grid">
+        <div>
+          <label for="stName">Студент (Аты-жөні)</label>
+          <input id="stName" type="text" placeholder="Мысалы: Әлихан С." required />
+        </div>
+        <div>
+          <label for="stGroup">Топ</label>
+          <input id="stGroup" type="text" placeholder="ИНФ-21" required />
+        </div>
+        <div>
+          <label for="stM1">М1 (0–100)</label>
+          <input id="stM1" type="number" min="0" max="100" step="0.1" placeholder="85" required />
+        </div>
+        <div>
+          <label for="stM2">М2 (0–100)</label>
+          <input id="stM2" type="number" min="0" max="100" step="0.1" placeholder="90" required />
+        </div>
+        <div>
+          <label for="stExam">Емтихан (0–100)</label>
+          <input id="stExam" type="number" min="0" max="100" step="0.1" placeholder="88" required />
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button type="submit" class="primary" style="width:100%;">Студентті қосу және талдау</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -535,241 +674,421 @@
               <th>Өшіру</th>
             </tr>
           </thead>
-          <tbody id="studentsTableBody"></tbody>
+          <tbody id="studentsBody"></tbody>
         </table>
-
-        <div class="chart-box" id="sheetsChart" style="margin-top: 24px;"></div>
       </div>
     </section>
 
-    <section id="tab-github" class="section-panel">
-      <div class="card">
-        <h2>GitHub Pages жариялау нұсқаулығы</h2>
-        <p class="card-sub">Жариялау сілтемесі: <a href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener noreferrer">https://beibirdamira64-tech.github.io/educloud-mini/</a></p>
-        <pre style="background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;">git init
+    <!-- Студент нұсқаулығы және тестілеу -->
+    <section id="guide" class="grid-2">
+      <div class="section-card">
+        <h2>Студенттерге арналған нұсқаулық</h2>
+        <p class="section-desc">Мини-бұлттық білім беру ортасымен жұмыс істеудің 4 қадамы:</p>
+        <ol class="guide-steps">
+          <li><strong>Материалдарды ашу:</strong> «Drive» бөлімінен дәріс, зертханалық жұмыс немесе әдістемелік файлды тауып, сілтеме арқылы ашыңыз.</li>
+          <li><strong>Бірлескен құжатпен жұмыс:</strong> «Docs» бөлімінде топтық есеп немесе тапсырма жазбасын қарап, өз үлесіңізді қосыңыз (басқа қатысушылардың мәтінін өшірмеңіз).</li>
+          <li><strong>Белсенділік пен өлшемдерді тіркеу:</strong> «Мониторинг» бөлімінде орындалған белсенділік немесе зертханалық көрсеткішті енгізіңіз.</li>
+          <li><strong>Үлгерімді бақылау:</strong> «Sheets & Аналитика» кестесі мен динамикалық диаграммадан өз қорытынды балыңызды және орташа көрсеткішті тексеріңіз.</li>
+        </ol>
+      </div>
+
+      <div class="section-card">
+        <h2>Модульдерді тестілеу чек-листі</h2>
+        <p class="section-desc">Жүйенің қорғауға дайындығын растайтын бақылау тізімі:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Модуль</th>
+                <th>Тексерілген сценарий</th>
+                <th>Нәтиже</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Drive / Nextcloud</strong></td>
+                <td>Материал қосу, сілтеме ашу, рұқсаттарды бөлу</td>
+                <td><span class="badge badge-ok">Сәтті</span></td>
+              </tr>
+              <tr>
+                <td><strong>Google Docs</strong></td>
+                <td>Бірлескен жазба сақтау және кестеге тіркеу</td>
+                <td><span class="badge badge-ok">Сәтті</span></td>
+              </tr>
+              <tr>
+                <td><strong>Мониторинг</strong></td>
+                <td>Жаңа көрсеткіш енгізу және журналды жаңарту</td>
+                <td><span class="badge badge-ok">Сәтті</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sheets & График</strong></td>
+                <td>Қорытынды балл есептеу және диаграмма жаңарту</td>
+                <td><span class="badge badge-ok">Сәтті</span></td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Pages</strong></td>
+                <td>Репозиторийден жариялау және сілтемелерді тексеру</td>
+                <td><span class="badge badge-ok">Сәтті</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Pages жариялау -->
+    <section id="publish" class="section-card">
+      <h2>5. GitHub Pages жариялау нұсқаулығы</h2>
+      <p class="section-desc">
+        Жариялау сілтемесі: <a href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener">https://beibirdamira64-tech.github.io/educloud-mini/</a>
+      </p>
+      <div class="btn-row">
+        <button type="button" id="loadDemoBtn" class="secondary">Демо деректерді жүктеу</button>
+        <button type="button" id="resetAllBtn" class="secondary">Барлық деректі тазарту</button>
+      </div>
+      <pre>git init
 git add index.html
-git commit -m "Publish EduCloud Mini"
+git commit -m "Update EduCloud Mini with monitoring, guide, and analytics"
 git branch -M main
 git remote add origin https://github.com/beibirdamira64-tech/educloud-mini.git
 git push -u origin main</pre>
-      </div>
     </section>
   </main>
 
-  <div class="toast" id="toast"></div>
+  <footer>
+    EduCloud Mini • Семинар 15 «Мини-облачная образовательная среда» • GitHub Pages
+  </footer>
 
   <script>
-    const STORAGE_KEY = 'educloud_mini_state_v3';
+    const STORAGE_KEY = "educloud_mini_state_v2";
 
-    const DEFAULT_STATE = {
-      driveItems: [
+    const demoState = {
+      tsChannelId: "",
+      materials: [
         {
-          id: 1,
-          title: 'EduCloud Mini негізгі папкасы',
-          category: 'Әдістеме',
-          perm: 'Редактор (Editor)',
-          url: 'https://drive.google.com/drive/folders/1o7FH8RRoedggIQK4UIdCGDpyMtKtYg_u?usp=sharing'
+          title: "1-дәріс. Мини-бұлттық орта сәулеті",
+          category: "Дәріс",
+          perm: "Көруші (Viewer)",
+          url: "https://drive.google.com/"
+        },
+        {
+          title: "1-зертханалық жұмыс. Nextcloud және бұлттық қойма",
+          category: "Зертханалық",
+          perm: "Пікір қалдырушы (Commenter)",
+          url: "https://drive.google.com/"
+        },
+        {
+          title: "Студентке арналған әдістемелік нұсқаулық",
+          category: "Әдістеме",
+          perm: "Көруші (Viewer)",
+          url: "https://drive.google.com/"
         }
       ],
-      docItems: [
+      docs: [
         {
-          id: 1,
-          title: 'Семинар 15 есебі — Бұлттық білім беру ортасы',
-          author: 'EduCloud Mini',
-          url: 'https://docs.google.com/document/d/1D1J61FSsYjLjn0rXqDwT4jFDEC6s3Tm4O1tR8LcT4aE/edit?usp=drivesdk&ouid=118081234914865224660',
-          note: 'Жобаның мақсаты, архитектурасы және бұлттық модульдердің қызметі жазылған.'
+          title: "1-зертханалық есеп — Топтық талқылау",
+          author: "Аружан М., Фариза С. • ИНФ-21",
+          content: "Бұлттық қалталар құрылымы жасалды, рұқсат деңгейлері салыстырылды және тестілеу хаттамасы толтырылды."
+        }
+      ],
+      monitoring: [
+        {
+          time: "10:15",
+          source: "Аружан М.",
+          metric: "Белсенділік индексі (%)",
+          value: 92
+        },
+        {
+          time: "10:40",
+          source: "Фариза С.",
+          metric: "Белсенділік индексі (%)",
+          value: 87
         }
       ],
       students: [
-        { id: 1, name: 'Айдана Серік', group: 'АТ-23-1', m1: 28, m2: 27, exam: 39 },
-        { id: 2, name: 'Әлихан Төлеген', group: 'АТ-23-1', m1: 25, m2: 26, exam: 37 },
-        { id: 3, name: 'Мәдина Нұрлан', group: 'АТ-23-2', m1: 27, m2: 28, exam: 36 },
-        { id: 4, name: 'Данияр Қайрат', group: 'АТ-23-2', m1: 22, m2: 23, exam: 34 }
+        { name: "Аружан М.", group: "ИНФ-21", m1: 90, m2: 94, exam: 92 },
+        { name: "Фариза С.", group: "ИНФ-21", m1: 86, m2: 88, exam: 89 },
+        { name: "Әлихан С.", group: "ИНФ-21", m1: 78, m2: 82, exam: 80 }
       ]
     };
 
-    let state = loadState();
+    const emptyState = {
+      tsChannelId: "",
+      materials: [],
+      docs: [],
+      monitoring: [],
+      students: []
+    };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+        if (!raw) return structuredClone(demoState);
+        const parsed = JSON.parse(raw);
+        return {
+          tsChannelId: parsed.tsChannelId || "",
+          materials: Array.isArray(parsed.materials) ? parsed.materials : [],
+          docs: Array.isArray(parsed.docs) ? parsed.docs : [],
+          monitoring: Array.isArray(parsed.monitoring) ? parsed.monitoring : [],
+          students: Array.isArray(parsed.students) ? parsed.students : []
+        };
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return structuredClone(demoState);
       }
     }
+
+    let state = loadState();
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2400);
+    function calcFinal(s) {
+      return Number(((Number(s.m1) + Number(s.m2) + Number(s.exam)) / 3).toFixed(1));
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.section-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
-      });
-    }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    function calcStudent(s) {
-      const total = Number(s.m1) + Number(s.m2) + Number(s.exam);
-      let status = 'Қанағаттанарлық';
-      let badge = 'badge-amber';
-      if (total >= 90) { status = 'Үздік (A)'; badge = 'badge-green'; }
-      else if (total >= 75) { status = 'Жақсы (B/C)'; badge = 'badge-blue'; }
-      return { total, status, badge };
-    }
-
-    function renderBarChart(containerId, students) {
-      const box = document.getElementById(containerId);
-      if (!students.length) {
-        box.innerHTML = '<p style="color:#64748b;">Студент деректері әлі енгізілмеген.</p>';
-        return;
-      }
-      box.innerHTML = students.map(s => {
-        const { total } = calcStudent(s);
-        const pct = Math.min(100, Math.max(0, total));
-        return `
-          <div class="bar-item">
-            <strong>${escapeHtml(s.name)}</strong>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-            <span style="font-weight:700;color:#1d4ed8;text-align:right;">${total} / 100</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderAll() {
-      document.getElementById('kpiFiles').textContent = state.driveItems.length;
-      document.getElementById('kpiDocs').textContent = state.docItems.length;
-      document.getElementById('kpiStudents').textContent = state.students.length;
-
-      const avg = state.students.length
-        ? (state.students.reduce((acc, s) => acc + calcStudent(s).total, 0) / state.students.length).toFixed(1)
-        : '0.0';
-      document.getElementById('kpiAvg').textContent = avg;
-
-      document.getElementById('driveTableBody').innerHTML = state.driveItems.map(item => `
-        <tr>
-          <td><strong>${escapeHtml(item.title)}</strong></td>
-          <td><span class="badge badge-blue">${escapeHtml(item.category)}</span></td>
-          <td>${escapeHtml(item.perm)}</td>
-          <td>
-            <a class="btn btn-secondary" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">Ашу</a>
-            <button class="btn btn-danger" onclick="deleteDrive(${item.id})">Өшіру</button>
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('docsList').innerHTML = state.docItems.map(doc => `
-        <div class="doc-item">
-          <div class="doc-meta">
-            <div>
-              <strong>${escapeHtml(doc.title)}</strong>
-              <span class="badge badge-blue" style="margin-left:8px;">${escapeHtml(doc.author)}</span>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <a class="btn btn-secondary" href="${escapeAttr(doc.url)}" target="_blank" rel="noopener noreferrer">Docs ашу</a>
-              <button class="btn btn-danger" onclick="deleteDoc(${doc.id})">Өшіру</button>
-            </div>
-          </div>
-          <p style="color:#334155;font-size:0.92rem;">${escapeHtml(doc.note)}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('studentsTableBody').innerHTML = state.students.map(s => {
-        const { total, status, badge } = calcStudent(s);
-        return `
-          <tr>
-            <td><strong>${escapeHtml(s.name)}</strong></td>
-            <td>${escapeHtml(s.group)}</td>
-            <td>${s.m1}</td>
-            <td>${s.m2}</td>
-            <td>${s.exam}</td>
-            <td><strong>${total}</strong></td>
-            <td><span class="badge ${badge}">${status}</span></td>
-            <td><button class="btn btn-danger" onclick="deleteStudent(${s.id})">Өшіру</button></td>
-          </tr>
-        `;
-      }).join('');
-
-      renderBarChart('overviewChart', state.students);
-      renderBarChart('sheetsChart', state.students);
-      saveState();
+    function gradeBadge(score) {
+      if (score >= 90) return '<span class="badge badge-ok">Өте жақсы (A)</span>';
+      if (score >= 75) return '<span class="badge badge-ok">Жақсы (B/C)</span>';
+      return '<span class="badge badge-warn">Пысықтау қажет</span>';
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str ?? "")
+        .replaceAll("&", "&")
+        .replaceAll("<", "<")
+        .replaceAll(">", ">")
+        .replaceAll('"', """);
     }
 
-    function escapeAttr(url) {
-      try {
-        const parsed = new URL(url);
-        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
-      } catch {}
-      return '#';
+    let chartInstance = null;
+
+    function renderChart() {
+      const ctx = document.getElementById("progressChart").getContext("2d");
+      const labels = state.students.length ? state.students.map((s) => s.name) : ["Дерек жоқ"];
+      const scores = state.students.length ? state.students.map((s) => calcFinal(s)) : [0];
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = scores;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Қорытынды балл",
+              data: scores,
+              backgroundColor: "rgba(21, 101, 192, 0.75)",
+              borderColor: "#0d47a1",
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100
+            }
+          }
+        }
+      });
     }
 
-    document.getElementById('driveForm').addEventListener('submit', e => {
+    function renderAll() {
+      saveState();
+
+      document.getElementById("kpiMaterials").textContent = state.materials.length;
+      document.getElementById("kpiDocs").textContent = state.docs.length;
+      document.getElementById("kpiStudents").textContent = state.students.length;
+
+      const avg = state.students.length
+        ? (state.students.reduce((acc, s) => acc + calcFinal(s), 0) / state.students.length).toFixed(1)
+        : "0.0";
+      document.getElementById("kpiAvg").textContent = avg;
+
+      // Materials table
+      const matBody = document.getElementById("materialsBody");
+      matBody.innerHTML = state.materials.length
+        ? state.materials
+            .map(
+              (m, idx) => `
+              <tr>
+                <td><strong>${escapeHtml(m.title)}</strong></td>
+                <td>${escapeHtml(m.category)}</td>
+                <td>${escapeHtml(m.perm)}</td>
+                <td>${m.url ? `<a href="${escapeHtml(m.url)}" target="_blank" rel="noopener">Ашу</a>` : "—"}</td>
+                <td><button type="button" class="danger" onclick="deleteMaterial(${idx})">Өшіру</button></td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">Материалдар әлі қосылмаған.</td></tr>`;
+
+      // Docs table
+      const docsBody = document.getElementById("docsBody");
+      docsBody.innerHTML = state.docs.length
+        ? state.docs
+            .map(
+              (d, idx) => `
+              <tr>
+                <td><strong>${escapeHtml(d.title)}</strong></td>
+                <td>${escapeHtml(d.author)}</td>
+                <td>${escapeHtml(d.content)}</td>
+                <td><button type="button" class="danger" onclick="deleteDoc(${idx})">Өшіру</button></td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="4" style="color:var(--muted);">Бірлескен құжат жазбалары әлі жоқ.</td></tr>`;
+
+      // ThingSpeak info
+      const tsInput = document.getElementById("tsChannelId");
+      tsInput.value = state.tsChannelId;
+      const tsInfo = document.getElementById("tsLinkInfo");
+      if (state.tsChannelId.trim()) {
+        const cleanId = encodeURIComponent(state.tsChannelId.trim());
+        tsInfo.style.display = "block";
+        tsInfo.innerHTML = `Белсенді ThingSpeak арнасы: <a href="https://thingspeak.mathworks.com/channels/${cleanId}" target="_blank" rel="noopener">Channel #${escapeHtml(state.tsChannelId.trim())}</a>`;
+      } else {
+        tsInfo.style.display = "none";
+      }
+
+      // Monitoring table
+      const monBody = document.getElementById("monitoringBody");
+      monBody.innerHTML = state.monitoring.length
+        ? state.monitoring
+            .map(
+              (item, idx) => `
+              <tr>
+                <td>${escapeHtml(item.time)}</td>
+                <td><strong>${escapeHtml(item.source)}</strong></td>
+                <td>${escapeHtml(item.metric)}</td>
+                <td><strong>${escapeHtml(item.value)}</strong></td>
+                <td><span class="badge badge-ok">Тіркелді</span></td>
+                <td><button type="button" class="danger" onclick="deleteMon(${idx})">Өшіру</button></td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">Мониторинг өлшемдері әлі тіркелмеген.</td></tr>`;
+
+      // Students table
+      const stBody = document.getElementById("studentsBody");
+      stBody.innerHTML = state.students.length
+        ? state.students
+            .map((s, idx) => {
+              const finalScore = calcFinal(s);
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(s.name)}</strong></td>
+                  <td>${escapeHtml(s.group)}</td>
+                  <td>${escapeHtml(s.m1)}</td>
+                  <td>${escapeHtml(s.m2)}</td>
+                  <td>${escapeHtml(s.exam)}</td>
+                  <td><strong>${finalScore}</strong></td>
+                  <td>${gradeBadge(finalScore)}</td>
+                  <td><button type="button" class="danger" onclick="deleteStudent(${idx})">Өшіру</button></td>
+                </tr>`;
+            })
+            .join("")
+        : `<tr><td colspan="8" style="color:var(--muted);">Студент деректері әлі енгізілмеген.</td></tr>`;
+
+      renderChart();
+    }
+
+    window.deleteMaterial = (idx) => {
+      state.materials.splice(idx, 1);
+      renderAll();
+    };
+
+    window.deleteDoc = (idx) => {
+      state.docs.splice(idx, 1);
+      renderAll();
+    };
+
+    window.deleteMon = (idx) => {
+      state.monitoring.splice(idx, 1);
+      renderAll();
+    };
+
+    window.deleteStudent = (idx) => {
+      state.students.splice(idx, 1);
+      renderAll();
+    };
+
+    document.getElementById("materialForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      state.driveItems.unshift({
-        id: Date.now(),
-        title: document.getElementById('driveTitle').value.trim(),
-        category: document.getElementById('driveCategory').value,
-        perm: document.getElementById('drivePerm').value,
-        url: document.getElementById('driveUrl').value.trim()
+      state.materials.push({
+        title: document.getElementById("matTitle").value.trim(),
+        category: document.getElementById("matCategory").value,
+        perm: document.getElementById("matPerm").value,
+        url: document.getElementById("matUrl").value.trim()
       });
       e.target.reset();
       renderAll();
-      showToast('Google Drive материалы қосылды');
     });
 
-    document.getElementById('docForm').addEventListener('submit', e => {
-      e.preventDefault();
-      state.docItems.unshift({
-        id: Date.now(),
-        title: document.getElementById('docTitle').value.trim(),
-        author: document.getElementById('docAuthor').value.trim(),
-        url: document.getElementById('docUrl').value.trim(),
-        note: document.getElementById('docNote').value.trim()
+    document.getElementById("saveDocBtn").addEventListener("click", () => {
+      const title = document.getElementById("docTitle").value.trim();
+      const author = document.getElementById("docAuthor").value.trim() || "Қатысушы";
+      const content = document.getElementById("docContent").value.trim();
+      if (!title && !content) return;
+      state.docs.push({
+        title: title || "Атаусыз құжат",
+        author,
+        content
       });
-      e.target.reset();
+      document.getElementById("docTitle").value = "";
+      document.getElementById("docAuthor").value = "";
+      document.getElementById("docContent").value = "";
       renderAll();
-      showToast('Google Docs құжаты сақталды');
     });
 
-    document.getElementById('studentForm').addEventListener('submit', e => {
+    document.getElementById("tsChannelId").addEventListener("input", (e) => {
+      state.tsChannelId = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("addMonBtn").addEventListener("click", () => {
+      const source = document.getElementById("monSource").value.trim();
+      const metric = document.getElementById("monMetric").value.trim() || "Белсенділік индексі (%)";
+      const value = parseFloat(document.getElementById("monValue").value);
+      if (!source || Number.isNaN(value)) return;
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.monitoring.unshift({ time: now, source, metric, value });
+      document.getElementById("monSource").value = "";
+      document.getElementById("monValue").value = "";
+      renderAll();
+    });
+
+    document.getElementById("studentForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.students.push({
-        id: Date.now(),
-        name: document.getElementById('stName').value.trim(),
-        group: document.getElementById('stGroup').value.trim(),
-        m1: Number(document.getElementById('stM1').value),
-        m2: Number(document.getElementById('stM2').value),
-        exam: Number(document.getElementById('stExam').value)
+        name: document.getElementById("stName").value.trim(),
+        group: document.getElementById("stGroup").value.trim(),
+        m1: parseFloat(document.getElementById("stM1").value),
+        m2: parseFloat(document.getElementById("stM2").value),
+        exam: parseFloat(document.getElementById("stExam").value)
       });
       e.target.reset();
       renderAll();
-      showToast('Үлгерім есептелді және диаграмма жаңарды');
     });
 
-    window.deleteDrive = id => { state.driveItems = state.driveItems.filter(x => x.id !== id); renderAll(); };
-    window.deleteDoc = id => { state.docItems = state.docItems.filter(x => x.id !== id); renderAll(); };
-    window.deleteStudent = id => { state.students = state.students.filter(x => x.id !== id); renderAll(); };
+    document.getElementById("loadDemoBtn").addEventListener("click", () => {
+      state = structuredClone(demoState);
+      renderAll();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state = structuredClone(emptyState);
+      renderAll();
+    });
 
     renderAll();
   </script>
