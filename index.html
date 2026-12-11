@@ -30,6 +30,14 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -40,7 +48,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary) 60%, var(--accent));
       color: #fff;
-      padding: 20px 24px;
+      padding: 16px 24px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -54,7 +62,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -64,25 +72,25 @@
     }
 
     .brand-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
     .brand-sub {
-      font-size: 0.85rem;
-      opacity: 0.9;
+      font-size: 0.82rem;
+      opacity: 0.92;
     }
 
     nav {
@@ -94,32 +102,32 @@
     nav a {
       color: #fff;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       transition: background 0.2s ease;
     }
 
     nav a:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.26);
     }
 
     main {
       max-width: 1240px;
-      margin: 28px auto 56px;
+      margin: 24px auto 56px;
       padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 26px;
       box-shadow: var(--shadow);
     }
 
@@ -136,26 +144,20 @@
     }
 
     h1 {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       color: var(--primary-dark);
       margin-bottom: 10px;
     }
 
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      color: var(--text);
       margin-bottom: 8px;
     }
 
     .lead {
       color: var(--muted);
-      max-width: 900px;
+      max-width: 920px;
       margin-bottom: 18px;
     }
 
@@ -170,14 +172,14 @@
       font-size: 0.9rem;
       font-weight: 600;
       border-radius: 8px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       border: none;
-      transition: transform 0.12s ease, background 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease;
     }
 
     .btn:hover, button:hover {
@@ -282,13 +284,8 @@
       background: #fff;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(21, 101, 192, 0.25);
-      border-color: var(--primary);
-    }
-
     textarea {
-      min-height: 110px;
+      min-height: 105px;
       resize: vertical;
     }
 
@@ -337,16 +334,15 @@
       padding-left: 20px;
       display: grid;
       gap: 8px;
-      color: var(--text);
       font-size: 0.93rem;
     }
 
     .notice-box {
       background: var(--surface-alt);
       border-left: 4px solid var(--primary);
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-radius: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.9rem;
     }
 
@@ -363,7 +359,7 @@
 
     .chart-box {
       position: relative;
-      height: 310px;
+      height: 300px;
       width: 100%;
     }
 
@@ -398,7 +394,6 @@
   </header>
 
   <main>
-    <!-- Шолу -->
     <section id="overview" class="hero">
       <span class="tag">Семинар 15 • Қорытынды жоба • Тегін бұлттық экожүйе</span>
       <h1>EduCloud Mini — шағын бұлттық оқу платформасы</h1>
@@ -416,27 +411,25 @@
       </div>
     </section>
 
-    <!-- KPI -->
     <section class="kpi-grid" aria-label="Негізгі көрсеткіштер">
       <div class="kpi-card">
         <div class="kpi-label">Оқу материалдары</div>
-        <div class="kpi-value" id="kpiMaterials">0</div>
+        <div class="kpi-value" id="kpiMaterials">3</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Бірлескен құжаттар</div>
-        <div class="kpi-value" id="kpiDocs">0</div>
+        <div class="kpi-value" id="kpiDocs">1</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Студенттер саны</div>
-        <div class="kpi-value" id="kpiStudents">0</div>
+        <div class="kpi-value" id="kpiStudents">4</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Орташа балл</div>
-        <div class="kpi-value" id="kpiAvg">0.0</div>
+        <div class="kpi-value" id="kpiAvg">87.3</div>
       </div>
     </section>
 
-    <!-- Диаграмма және бекітілген сілтемелер -->
     <section class="grid-2">
       <div class="section-card">
         <h2>Динамикалық үлгерім диаграммасы</h2>
@@ -448,7 +441,7 @@
 
       <div class="section-card">
         <h2>Бекітілген бұлттық сілтемелер және модульдер</h2>
-        <p class="section-desc">Жобаның негізгі сервистері мен қажетті болған жағдайда нақты сілтемелерді жаңарту нүктелері.</p>
+        <p class="section-desc">Жобаның негізгі сервистері мен қажетті модульдерге жылдам өту нүктелері.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -490,16 +483,15 @@
       </div>
     </section>
 
-    <!-- 1. Google Drive -->
     <section id="drive" class="section-card">
       <h2>1. Google Drive / Бұлттық қойма — оқу материалдарын басқару</h2>
       <p class="section-desc">
-        Дәрістер, зертханалық жұмыстар және әдістемелік нұсқаулықтар тізімі. Қажет болса Nextcloud (Docker Desktop) қалтасының сілтемесін қоса аласыз.
+        Дәрістер, зертханалық жұмыстар және әдістемелік нұсқаулықтар тізімі. Nextcloud (Docker Desktop) немесе Google Drive сілтемелерін қосуға болады.
       </p>
       <form id="materialForm" class="form-grid">
         <div>
           <label for="matTitle">Материал атауы</label>
-          <input id="matTitle" type="text" placeholder="Мысалы: 1-дәріс. Бұлттық технологиялар" required />
+          <input id="matTitle" type="text" placeholder="Мысалы: 2-дәріс. Бұлттық аналитика" required />
         </div>
         <div>
           <label for="matCategory">Санат</label>
@@ -542,20 +534,19 @@
       </div>
     </section>
 
-    <!-- 2. Google Docs -->
     <section id="docs" class="section-card">
       <h2>2. Google Docs — бірлескен құжаттар мен есеп жазбалары</h2>
       <p class="section-desc">
-        Топтық тапсырмалар мен зертханалық есептердің қысқаша жазбасын осында сақтап, толық нұсқасын Google Docs-та жүргізуге болады.
+        Топтық тапсырмалар мен зертханалық есептердің жазбалары.
       </p>
       <div class="form-grid">
         <div>
           <label for="docTitle">Құжат атауы</label>
-          <input id="docTitle" type="text" placeholder="Мысалы: Зертханалық есеп №1 — Топтық жазба" />
+          <input id="docTitle" type="text" placeholder="Мысалы: Зертханалық есеп №2" />
         </div>
         <div>
           <label for="docAuthor">Автор / Топ</label>
-          <input id="docAuthor" type="text" placeholder="Мысалы: Аружан М., ИНФ-21" />
+          <input id="docAuthor" type="text" placeholder="Мысалы: Дамира Б., ИНФ-21" />
         </div>
       </div>
       <div>
@@ -581,11 +572,10 @@
       </div>
     </section>
 
-    <!-- 3. Мониторинг (ThingSpeak / Белсенділік) -->
     <section id="monitoring" class="section-card">
       <h2>3. Мониторинг модулі (ThingSpeak / Белсенділік және зертханалық өлшемдер)</h2>
       <p class="section-desc">
-        Студенттердің белсенділік индексін немесе зертханалық/сенсорлық өлшемдерді тіркеу журналы. Қаласаңыз, ThingSpeak Channel ID арқылы сыртқы арнаға да сілтеме жасай аласыз.
+        Студенттердің белсенділік индексін немесе зертханалық өлшемдерді тіркеу журналы.
       </p>
       <div class="form-grid">
         <div>
@@ -602,7 +592,7 @@
         </div>
         <div>
           <label for="monValue">Мәні</label>
-          <input id="monValue" type="number" step="0.1" placeholder="88" />
+          <input id="monValue" type="number" step="0.1" placeholder="90" />
         </div>
         <div style="display:flex; align-items:flex-end;">
           <button type="button" id="addMonBtn" class="primary" style="width:100%;">Өлшемді тіркеу</button>
@@ -628,11 +618,10 @@
       </div>
     </section>
 
-    <!-- 4. Google Sheets талдау -->
     <section id="sheets" class="section-card">
       <h2>4. Google Sheets — студенттер үлгерімін автоматты талдау</h2>
       <p class="section-desc">
-        Модуль бағалары (М1, М2) мен емтихан нәтижесі бойынша қорытынды балл мен күй автоматты есептеледі. Google Sheets-тегі «Исследовать / Explore» құралымен салыстыруға ыңғайлы.
+        Модуль бағалары (М1, М2) мен емтихан нәтижесі бойынша қорытынды балл мен орташа көрсеткіш автоматты есептеледі.
       </p>
       <form id="studentForm" class="form-grid">
         <div>
@@ -679,16 +668,15 @@
       </div>
     </section>
 
-    <!-- Студент нұсқаулығы және тестілеу -->
     <section id="guide" class="grid-2">
       <div class="section-card">
         <h2>Студенттерге арналған нұсқаулық</h2>
         <p class="section-desc">Мини-бұлттық білім беру ортасымен жұмыс істеудің 4 қадамы:</p>
         <ol class="guide-steps">
           <li><strong>Материалдарды ашу:</strong> «Drive» бөлімінен дәріс, зертханалық жұмыс немесе әдістемелік файлды тауып, сілтеме арқылы ашыңыз.</li>
-          <li><strong>Бірлескен құжатпен жұмыс:</strong> «Docs» бөлімінде топтық есеп немесе тапсырма жазбасын қарап, өз үлесіңізді қосыңыз (басқа қатысушылардың мәтінін өшірмеңіз).</li>
+          <li><strong>Бірлескен құжатпен жұмыс:</strong> «Docs» бөлімінде топтық есеп немесе тапсырма жазбасын қарап, өз үлесіңізді қосыңыз.</li>
           <li><strong>Белсенділік пен өлшемдерді тіркеу:</strong> «Мониторинг» бөлімінде орындалған белсенділік немесе зертханалық көрсеткішті енгізіңіз.</li>
-          <li><strong>Үлгерімді бақылау:</strong> «Sheets & Аналитика» кестесі мен динамикалық диаграммадан өз қорытынды балыңызды және орташа көрсеткішті тексеріңіз.</li>
+          <li><strong>Үлгерімді бақылау:</strong> «Sheets & Аналитика» кестесі мен диаграммадан қорытынды балл мен орташа көрсеткішті тексеріңіз.</li>
         </ol>
       </div>
 
@@ -736,19 +724,18 @@
       </div>
     </section>
 
-    <!-- GitHub Pages жариялау -->
     <section id="publish" class="section-card">
       <h2>5. GitHub Pages жариялау нұсқаулығы</h2>
       <p class="section-desc">
         Жариялау сілтемесі: <a href="https://beibirdamira64-tech.github.io/educloud-mini/" target="_blank" rel="noopener">https://beibirdamira64-tech.github.io/educloud-mini/</a>
       </p>
       <div class="btn-row">
-        <button type="button" id="loadDemoBtn" class="secondary">Демо деректерді жүктеу</button>
-        <button type="button" id="resetAllBtn" class="secondary">Барлық деректі тазарту</button>
+        <button type="button" id="loadDemoBtn" class="secondary">Демо деректерді қайта жүктеу</button>
+        <button type="button" id="resetAllBtn" class="secondary">Кестелерді тазарту</button>
       </div>
       <pre>git init
 git add index.html
-git commit -m "Update EduCloud Mini with monitoring, guide, and analytics"
+git commit -m "Publish complete EduCloud Mini portal"
 git branch -M main
 git remote add origin https://github.com/beibirdamira64-tech/educloud-mini.git
 git push -u origin main</pre>
@@ -760,9 +747,9 @@ git push -u origin main</pre>
   </footer>
 
   <script>
-    const STORAGE_KEY = "educloud_mini_state_v2";
+    const STORAGE_KEY = "educloud_mini_state_v3";
 
-    const demoState = {
+    const defaultData = {
       tsChannelId: "",
       materials: [
         {
@@ -808,32 +795,35 @@ git push -u origin main</pre>
       students: [
         { name: "Аружан М.", group: "ИНФ-21", m1: 90, m2: 94, exam: 92 },
         { name: "Фариза С.", group: "ИНФ-21", m1: 86, m2: 88, exam: 89 },
-        { name: "Әлихан С.", group: "ИНФ-21", m1: 78, m2: 82, exam: 80 }
+        { name: "Әлихан С.", group: "ИНФ-21", m1: 78, m2: 82, exam: 80 },
+        { name: "Дамира Б.", group: "ИНФ-21", m1: 92, m2: 90, exam: 91 }
       ]
     };
 
-    const emptyState = {
-      tsChannelId: "",
-      materials: [],
-      docs: [],
-      monitoring: [],
-      students: []
-    };
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(demoState);
+        if (!raw) return cloneDefault();
         const parsed = JSON.parse(raw);
+        const hasAnyData =
+          (parsed.materials && parsed.materials.length > 0) ||
+          (parsed.docs && parsed.docs.length > 0) ||
+          (parsed.monitoring && parsed.monitoring.length > 0) ||
+          (parsed.students && parsed.students.length > 0);
+        if (!hasAnyData) return cloneDefault();
         return {
           tsChannelId: parsed.tsChannelId || "",
-          materials: Array.isArray(parsed.materials) ? parsed.materials : [],
-          docs: Array.isArray(parsed.docs) ? parsed.docs : [],
-          monitoring: Array.isArray(parsed.monitoring) ? parsed.monitoring : [],
-          students: Array.isArray(parsed.students) ? parsed.students : []
+          materials: parsed.materials || [],
+          docs: parsed.docs || [],
+          monitoring: parsed.monitoring || [],
+          students: parsed.students || []
         };
       } catch {
-        return structuredClone(demoState);
+        return cloneDefault();
       }
     }
 
@@ -864,7 +854,9 @@ git push -u origin main</pre>
     let chartInstance = null;
 
     function renderChart() {
-      const ctx = document.getElementById("progressChart").getContext("2d");
+      const canvas = document.getElementById("progressChart");
+      if (!canvas || typeof Chart === "undefined") return;
+      const ctx = canvas.getContext("2d");
       const labels = state.students.length ? state.students.map((s) => s.name) : ["Дерек жоқ"];
       const scores = state.students.length ? state.students.map((s) => calcFinal(s)) : [0];
 
@@ -883,7 +875,7 @@ git push -u origin main</pre>
             {
               label: "Қорытынды балл",
               data: scores,
-              backgroundColor: "rgba(21, 101, 192, 0.75)",
+              backgroundColor: "rgba(21, 101, 192, 0.78)",
               borderColor: "#0d47a1",
               borderWidth: 1,
               borderRadius: 6
@@ -915,7 +907,6 @@ git push -u origin main</pre>
         : "0.0";
       document.getElementById("kpiAvg").textContent = avg;
 
-      // Materials table
       const matBody = document.getElementById("materialsBody");
       matBody.innerHTML = state.materials.length
         ? state.materials
@@ -930,9 +921,8 @@ git push -u origin main</pre>
               </tr>`
             )
             .join("")
-        : `<tr><td colspan="5" style="color:var(--muted);">Материалдар әлі қосылмаған.</td></tr>`;
+        : `<tr><td colspan="5" style="color:var(--muted);">Материалдар тізімі бос.</td></tr>`;
 
-      // Docs table
       const docsBody = document.getElementById("docsBody");
       docsBody.innerHTML = state.docs.length
         ? state.docs
@@ -946,9 +936,8 @@ git push -u origin main</pre>
               </tr>`
             )
             .join("")
-        : `<tr><td colspan="4" style="color:var(--muted);">Бірлескен құжат жазбалары әлі жоқ.</td></tr>`;
+        : `<tr><td colspan="4" style="color:var(--muted);">Құжат жазбалары бос.</td></tr>`;
 
-      // ThingSpeak info
       const tsInput = document.getElementById("tsChannelId");
       tsInput.value = state.tsChannelId;
       const tsInfo = document.getElementById("tsLinkInfo");
@@ -960,7 +949,6 @@ git push -u origin main</pre>
         tsInfo.style.display = "none";
       }
 
-      // Monitoring table
       const monBody = document.getElementById("monitoringBody");
       monBody.innerHTML = state.monitoring.length
         ? state.monitoring
@@ -976,9 +964,8 @@ git push -u origin main</pre>
               </tr>`
             )
             .join("")
-        : `<tr><td colspan="6" style="color:var(--muted);">Мониторинг өлшемдері әлі тіркелмеген.</td></tr>`;
+        : `<tr><td colspan="6" style="color:var(--muted);">Мониторинг журналы бос.</td></tr>`;
 
-      // Students table
       const stBody = document.getElementById("studentsBody");
       stBody.innerHTML = state.students.length
         ? state.students
@@ -997,7 +984,7 @@ git push -u origin main</pre>
                 </tr>`;
             })
             .join("")
-        : `<tr><td colspan="8" style="color:var(--muted);">Студент деректері әлі енгізілмеген.</td></tr>`;
+        : `<tr><td colspan="8" style="color:var(--muted);">Студенттер кестесі бос.</td></tr>`;
 
       renderChart();
     }
@@ -1081,12 +1068,19 @@ git push -u origin main</pre>
     });
 
     document.getElementById("loadDemoBtn").addEventListener("click", () => {
-      state = structuredClone(demoState);
+      state = cloneDefault();
       renderAll();
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
-      state = structuredClone(emptyState);
+      state = {
+        tsChannelId: "",
+        materials: [],
+        docs: [],
+        monitoring: [],
+        students: []
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
     });
 
